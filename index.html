@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+
+  <link rel="stylesheet" href="./CSS3.css">
+
+  <!-- 1) import map: 'three'와 예제 애드온 경로를 CDN으로 매핑 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.module.js",
+      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.150.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 2) 모듈 스크립트: 이제 'three'와 'three/examples/jsm/...'로 안전하게 import 가능 -->
+  <script type="module" src="./Three.js"></script>
+
+  <div id="header">
+
+  </div>
+
+  <div id="nav">
+
+  </div>
+
+  <div main>
+
+  </div>
+
+  <div footer>
+
+  </div>
+
+  <canvas id="candle" width="300" height="200"></canvas>
+</body>
+</html>
