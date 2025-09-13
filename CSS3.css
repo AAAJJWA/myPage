@@ -1,2 +1,28 @@
 @charset "utf-8";
 
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.header{
+    width: 100vw;
+    height: 100px;
+    background: red;
+}
+
+.main{
+    width: 100vw;
+    height: 100vh;
+    background: blue;
+}
+
+.footer{
+    width: 100vw;
+    height: 100px;
+    background: green;
+}
+
+canvas{
+    display: none;
+}
