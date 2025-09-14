@@ -16,7 +16,8 @@ ul, li, ol{
 }
 
 dt{
-
+    font-size: 12px;
+    font-style: italic;
 }
 
 p{
@@ -47,6 +48,48 @@ p{
     visibility: hidden;
 }
 
+.sample-img-box2{
+    width: 40%;
+    position: relative;
+    overflow: hidden;
+}
+
+.sample-imgs2{
+    width: 100%;
+    height: auto;
+    position: absolute;
+}
+
+#fur-image{
+    visibility: hidden;
+}
+
+.sample-img-box2 button{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 10px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.sample-img-box2 #prev{
+    left: 15px;
+}
+
+.sample-img-box2 #next{
+    right: 15px;
+}
+
+.sample-img-box2 button:hover{
+    background: rgba(0, 0, 0, 0.8);
+}
+
 body{
     margin: 0;
     padding: 0;
@@ -70,6 +113,10 @@ main{
     height: auto;
     padding: 20px 30px;
     background: lightblue;
+}
+
+#introduce, #features, #form_and_function{
+    margin-bottom: 50px;
 }
 
 .col-nav{
@@ -172,11 +219,15 @@ main{
     left: 0;
 }
 
-.tree li:last-child::before {
+.tree li:last-child::before{
     background: white;
     height: auto;
     top: 1em;
     bottom: 0;
+}
+
+#section-faf, #section-classification{
+    visibility: hidden;
 }
 
 .footer{
@@ -185,6 +236,4 @@ main{
     background: green;
 }
 
-canvas{
-    display: none;
-}
+
