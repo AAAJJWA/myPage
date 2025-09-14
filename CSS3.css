@@ -11,6 +11,42 @@
     font-variation-settings:"wdth" 100;
 }
 
+ul, li, ol{
+    list-style: none;
+}
+
+dt{
+
+}
+
+p{
+    width: 60%;
+    height: auto;
+}
+
+.penguin-info{
+    display: flex;
+}
+
+.sample-img{
+    width: 40%;
+}
+
+.sample-img-box{
+    width: 40%;
+    position: relative;
+}
+
+.sample-imgs{
+    width: 100%;
+    height: auto;
+    position: absolute;
+}
+
+#flipper-img{
+    visibility: hidden;
+}
+
 body{
     margin: 0;
     padding: 0;
@@ -89,6 +125,58 @@ main{
 #flipper:hover #tooltip-flipper{
     visibility: visible;
     opacity: 1;
+}
+
+#sphen{
+    margin-left: 1.5em;
+}
+
+.tree, .tree ul{
+    color: black;
+    margin: 0 0 0 1em;
+    padding: 0;
+    list-style: none;
+    position: relative;
+}
+
+.tree ul{
+    margin-left: .5em;
+}
+
+.tree::before, .tree ul::before{
+    position: absolute;
+    content: "";
+    display: block;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-left: 1px solid;
+}
+
+.tree li{
+    position: relative;
+    margin: 0;
+    padding: 0 1.5em;
+    line-height: 2em;
+}
+
+.tree li::before{
+    position: absolute;
+    content: "";
+    display: block;
+    width: 10px;
+    height: 0;
+    border-top: 1px solid;
+    margin-top: -1px;
+    top: 1em;
+    left: 0;
+}
+
+.tree li:last-child::before {
+    background: white;
+    height: auto;
+    top: 1em;
+    bottom: 0;
 }
 
 .footer{
