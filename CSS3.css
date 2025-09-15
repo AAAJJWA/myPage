@@ -162,8 +162,10 @@ main{
     padding: 10px;
 }
 
-#penguin-images{
-
+#penguin-box a{
+    color: blue;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 #penguin-specifies-box{

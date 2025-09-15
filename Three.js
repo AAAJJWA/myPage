@@ -62,6 +62,18 @@ function showSection(id) {
   if (startSection !== -1) {
     const targetSection = sections[startSection];
 
+    if (id === "section-introduce" || id === "section-features") {
+      if (targetSection.style.display === "none" || targetSection.style.display === "") {
+        targetSection.style.display = "block"; // 되살리기
+      }
+
+      window.scrollTo({
+        top: targetSection.offsetTop - 100, // header 높이 보정
+        behavior: "smooth"
+      });
+      return; // 여기서 종료
+    }
+
     if(targetSection.style.display === "none" || targetSection.style.display === "") {
       for(let i = 0; i < sections.length; i++) {
         if(i < startSection) {
@@ -70,10 +82,12 @@ function showSection(id) {
           sections[i].style.display = "block"
         }
       }
+
+      expandBtn.style.display = "none";
     } else {
       setTimeout(() => {
         window.scrollTo({
-          top: targetSection.offsetTop,
+          top: targetSection.offsetTop - 100,
           behavior: "smooth"
         });
       }, 100);
@@ -124,4 +138,13 @@ expandBtn.addEventListener("click", () => {
       expandBtn.style.display = "none";
     }
   }
+});
+
+// -----------------------------------------------------------
+
+const penguin_cant_fly = document.getElementById("penguin-specifies-box");
+
+penguin_cant_fly.addEventListener("click", function(e) {
+  e.preventDefault();
+  showSection("section-faf");
 });
