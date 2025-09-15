@@ -49,15 +49,7 @@ const sections = [
   document.getElementById("section-classification")
 ]
 
-function hideSection() {
-  for(let i = 0; i < sections.length; i++) {
-    sections[i].style.display = "none";
-  }
-}
-
 function showSection(id) {
-  hideSection();
-
   let startSection = -1;
 
   for(let i = 0; i < sections.length; i++) {
@@ -68,19 +60,24 @@ function showSection(id) {
   }
 
   if (startSection !== -1) {
-    for (let i = startSection; i < sections.length; i++) {
-      sections[i].style.display = "block";
+    const targetSection = sections[startSection];
+
+    if(targetSection.style.display === "none" || targetSection.style.display === "") {
+      for(let i = 0; i < sections.length; i++) {
+        if(i < startSection) {
+          sections[i].style.display = "none";
+        } else {
+          sections[i].style.display = "block"
+        }
+      }
+    } else {
+      setTimeout(() => {
+        window.scrollTo({
+          top: targetSection.offsetTop,
+          behavior: "smooth"
+        });
+      }, 100);
     }
-
-    const target = document.getElementById(id);
-
-    // document.getElementById(id).scrollIntoView({ behavior: "smooth", blcok: "center" });
-    setTimeout(() => {
-      window.scrollTo({
-        top: target.offsetTop,
-        behavior: "smooth"
-      });
-    }, 100)
   }
 }
 
