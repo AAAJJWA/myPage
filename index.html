@@ -6,22 +6,22 @@
   <title>Document</title>
 
   <link rel="stylesheet" href="./CSS3.css">
-
-  <!-- 1) import map: 'three'와 예제 애드온 경로를 CDN으로 매핑 -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.module.js",
-      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.150.0/examples/jsm/"
-    }
-  }
-  </script>
 </head>
 <body>
-  <!-- 2) 모듈 스크립트: 이제 'three'와 'three/examples/jsm/...'로 안전하게 import 가능 -->
   <script type="module" src="./Three.js"></script>
+  <script>
+    async function loadComponent(id, file) {
+      const res = await fetch(file);
+      const html = await res.text();
+      document.getElementById(id).innerHTML = html;
+    }
 
-  <div class="header">
+    loadComponent("header-component", "header.html")
+    loadComponent("col-nav-component", "col-nav.html")
+    loadComponent("footer-component", "footer.html")
+  </script>
+
+  <!-- <div class="header">
     <div class="header-items" id="logo">
       <img src="./images/penguin-logo2.png" id="penguin-logo-img" alt="">
     </div>
@@ -32,10 +32,11 @@
           <button type="submit" class="search-btn">검색</button>
         </form>
     </nav>
-  </div>
+  </div> -->
+  <div id="header-component"></div>
 
   <div class="main">
-    <div class="col-nav">
+    <!-- <div class="col-nav">
       <div id="penguin-box">
         <a href=""><b>펭귄</b></a>
 
@@ -47,9 +48,10 @@
         </div>
 
         <hr style="border: dotted 2px lightgray">
-        <a href="" id="penguin-specifies-box"><img src="./images/penguin_sungmo.png" id="penguin-specifies" alt=""></a>
+        <a href="#" id="penguin-specifies-box"><img src="./images/penguin_sungmo.png" id="penguin-specifies" alt=""></a>
       </div>
-    </div>
+    </div> -->
+    <div id="col-nav-component"></div>
 
     <main>
       <section id="section-introduce">
@@ -160,8 +162,25 @@
     <button id="expand-btn">더 보기 ▼</button>
   </div>
 
-  <div class="footer">
+  <!-- <div class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="./images/penguin-logo2.png" alt="">
+        <span>Penguin World</span>
+      </div>
 
-  </div>
+      <div class="footer-link">
+        <a href="#">개인정보 처리방침</a>
+        <span> | </span>
+        <a href="#">이용약관</a>
+      </div>
+
+      <div class="footer-info">
+        <p>© 2025 Penguin World. All rights reserved.</p>
+        <p>Email: penguin@penguinworld.com</p>
+      </div>
+    </div>
+  </div> -->
+  <div id="footer-component"></div>
 </body>
 </html>
