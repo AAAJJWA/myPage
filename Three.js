@@ -104,10 +104,36 @@ const hiddenSections = [
 let expandSection = 0;
 const expandBtn = document.getElementById("expand-btn");
 
+// ----------------------------------------------------------------
+
+async function loadComponent(id, file) {
+  const res = await fetch(file);
+  const html = await res.text();
+  document.getElementById(id).innerHTML = html;
+
+  if (id === "col-nav-component") {
+    const menuLinks = document.querySelectorAll("#introduce-penguin-box a");
+    for (let i = 0; i < menuLinks.length; i++) {
+      menuLinks[i].addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetSection = this.dataset.section;
+        showSection(targetSection);
+      });
+    }
+
+    const penguin_cant_fly = document.getElementById("penguin-specifies-box");
+    if (penguin_cant_fly) {
+      penguin_cant_fly.addEventListener("click", function (e) {
+        e.preventDefault();
+        showSection("section-faf");
+      });
+    }
+  }
+}
+
 // --------------------------------------------------------------
 
 window.onload = function() {
-  // Prev / Next 버튼
   const prevBtn = document.getElementById("prev");
   const nextBtn = document.getElementById("next");
 
@@ -121,20 +147,20 @@ window.onload = function() {
     showImage2(imagesIndex2);
   });
 
-  const menuLinks = document.querySelectorAll("#introduce-penguin-box a");
-  for (let i = 0; i < menuLinks.length; i++) {
-    menuLinks[i].addEventListener("click", function (e) {
-      e.preventDefault();
-      const targetSection = this.dataset.section;
-      showSection(targetSection);
-    });
-  }
+  // const menuLinks = document.querySelectorAll("#introduce-penguin-box a");
+  // for (let i = 0; i < menuLinks.length; i++) {
+  //   menuLinks[i].addEventListener("click", function (e) {
+  //     e.preventDefault();
+  //     const targetSection = this.dataset.section;
+  //     showSection(targetSection);
+  //   });
+  // }
 
-  const penguin_cant_fly = document.getElementById("penguin-specifies-box");
-  penguin_cant_fly.addEventListener("click", function (e) {
-    e.preventDefault();
-    showSection("section-faf");
-  });
+  // const penguin_cant_fly = document.getElementById("penguin-specifies-box");
+  // penguin_cant_fly.addEventListener("click", function (e) {
+  //   e.preventDefault();
+  //   showSection("section-faf");
+  // });
 
   expandBtn.addEventListener("click", () => {
     if (expandSection < hiddenSections.length) {
@@ -155,3 +181,9 @@ window.onload = function() {
     }
   });
 };
+
+// -----------------------------------------------------------
+    
+  loadComponent("header-component", "header.html")
+  loadComponent("col-nav-component", "col-nav.html")
+  loadComponent("footer-component", "footer.html")
