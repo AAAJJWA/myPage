@@ -59,20 +59,32 @@ function showSection(id) {
     }
   }
 
-  if (startSection !== -1) {
-    const targetSection = sections[startSection];
+    if (startSection !== -1) {
+        const targetSection = sections[startSection];
 
-    if (id === "section-introduce" || id === "section-features") {
-      if (targetSection.style.display === "none" || targetSection.style.display === "") {
-        targetSection.style.display = "block"; // 되살리기
+      if (id === "section-introduce" || id === "section-features") {
+        if(id === "section-introduce") {
+        for (let i = 0; i < sections.length; i++) {
+          sections[i].style.display = "block";
+        }
+
+        if(id === "section-features") {
+        for (let i = 0; i < sections.length; i++) {
+          if (i < startSection) {
+            sections[i].style.display = "none";
+          } else {
+            sections[i].style.display = "block";
+          }
+        }
+
+        window.scrollTo({
+          top: targetSection.offsetTop - 100, // header 높이 보정
+          behavior: "smooth"
+        });
+        return; // 여기서 종료
       }
-
-      window.scrollTo({
-        top: targetSection.offsetTop - 100, // header 높이 보정
-        behavior: "smooth"
-      });
-      return; // 여기서 종료
     }
+  }
 
     if(targetSection.style.display === "none" || targetSection.style.display === "") {
       for(let i = 0; i < sections.length; i++) {
