@@ -230,6 +230,28 @@ main{
     display: none;
 }
 
+.expand-box {
+  width: 100%;                /* 가로 전체 차지 */
+  display: flex;              /* flex로 중앙 정렬 */
+  justify-content: center;    /* 가로 중앙 */
+  margin: 40px 0;             /* 위아래 간격 */
+}
+
+#expand-btn {
+  padding: 10px 20px;
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+#expand-btn:hover {
+  background: #005fa3;
+}
+
 .footer{
     width: 100vw;
     height: 100px;

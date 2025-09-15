@@ -15,6 +15,7 @@ setInterval(() => {
 }, 5000);
 
 // ----------------------------------------------------
+
 const images2 = ["penguin-fur1.png", "penguin-fur2.png"];
 let imagesIndex2 = 0;
 const sampleImgs2 = document.getElementsByClassName("sample-imgs2");
@@ -40,6 +41,7 @@ nextBtn.addEventListener("click", () => {
 })
 
 // -------------------------------------------------------
+
 const sections = [
   document.getElementById("section-introduce"), 
   document.getElementById("section-features"),
@@ -69,6 +71,60 @@ function showSection(id) {
     for (let i = startSection; i < sections.length; i++) {
       sections[i].style.display = "block";
     }
-    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+
+    const target = document.getElementById(id);
+
+    // document.getElementById(id).scrollIntoView({ behavior: "smooth", blcok: "center" });
+    setTimeout(() => {
+      window.scrollTo({
+        top: target.offsetTop,
+        behavior: "smooth"
+      });
+    }, 100)
   }
 }
+
+// ------------------------------------------------------------------
+
+const menuLinks = document.querySelectorAll("#introduce-penguin-box a");
+
+for (let i = 0; i < menuLinks.length; i++) {
+  menuLinks[i].addEventListener("click", function(e) {
+    e.preventDefault();
+    
+    const targetSection = this.dataset.section; 
+    // <a data-section="..."> 값 읽기
+    
+    showSection(targetSection); 
+  });
+}
+
+// -----------------------------------------------------------------
+
+// 확장 버튼 기능
+const hiddenSections = [
+  document.getElementById("section-faf"),
+  document.getElementById("section-classification")
+];
+
+let expandSection = 0;
+const expandBtn = document.getElementById("expand-btn");
+
+expandBtn.addEventListener("click", () => {
+  if (expandSection < hiddenSections.length) {
+    hiddenSections[expandSection].style.display = "block";
+
+    setTimeout(() => {
+      hiddenSections[expandSection].scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 0);
+
+    expandSection++;
+
+    if (expandSection === hiddenSections.length) {
+      expandBtn.style.display = "none";
+    }
+  }
+});
