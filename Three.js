@@ -147,21 +147,6 @@ window.onload = function() {
     showImage2(imagesIndex2);
   });
 
-  // const menuLinks = document.querySelectorAll("#introduce-penguin-box a");
-  // for (let i = 0; i < menuLinks.length; i++) {
-  //   menuLinks[i].addEventListener("click", function (e) {
-  //     e.preventDefault();
-  //     const targetSection = this.dataset.section;
-  //     showSection(targetSection);
-  //   });
-  // }
-
-  // const penguin_cant_fly = document.getElementById("penguin-specifies-box");
-  // penguin_cant_fly.addEventListener("click", function (e) {
-  //   e.preventDefault();
-  //   showSection("section-faf");
-  // });
-
   expandBtn.addEventListener("click", () => {
     if (expandSection < hiddenSections.length) {
       hiddenSections[expandSection].style.display = "block";
