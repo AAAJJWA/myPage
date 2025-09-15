@@ -23,14 +23,14 @@
 
   <div class="header">
     <div class="header-items" id="logo">
-      <img src="./images/logo.png" alt="KH로고">
+      <img src="./images/penguin-logo2.png" id="penguin-logo-img" alt="">
     </div>
 
     <nav class="header-items" id="nav">
-        <ul>
-          <li><a href="">소개</a></li>
-          <li><a href="">서비스</a></li>
-        </ul>
+        <form action="/search" method="get" class="search-form">
+          <input type="text" name="q" placeholder="검색어를 입력하세요" class="search-input">
+          <button type="submit" class="search-btn">검색</button>
+        </form>
     </nav>
   </div>
 
@@ -44,11 +44,6 @@
           <a href="#" data-section="section-features">일반적인 특징</a> <br>
           <a href="#" data-section="section-faf">형태와 기능</a> <br>
           <a href="#" data-section="section-classification">분류</a> <br>
-        </div>
-
-        <b>이미지</b>
-        <div id="penguin-images">
-
         </div>
 
         <hr style="border: dotted 2px lightgray">
@@ -79,8 +74,8 @@
             <p>
             펭귄은 땅딸막하고 다리가 짧은 외모로 전 세계 사람들에게 사랑받고 있습니다 <br>
             펭귄의 키는 약 35cm, 몸무게는 약 1kg에 달합니다. <br>
-            <a href="">푸른펭귄</a>(Eudyptula minor)은 최대 115cm, 25~40kg입니다. <br>
-            <a href="">황제펭귄</a>(Aptenodytes forsteri)은 등은 검고 가슴 부위는 창백한 노란색을 띠고 있으며 귀 부위는 밝은 노란색입니다. <br>
+            <a href="https://www.britannica.com/animal/emperor-penguin" id="blue-penguin">푸른펭귄</a>(Eudyptula minor)은 최대 115cm, 25~40kg입니다. <br>
+            <a href="https://www.britannica.com/animal/blue-penguin" id="emperor-penguin">황제펭귄</a>(Aptenodytes forsteri)은 등은 검고 가슴 부위는 창백한 노란색을 띠고 있으며 귀 부위는 밝은 노란색입니다. <br>
             다른 펭귄들과 마찬가지로 황제펭귄은 날지 못하며, 이들은 해양 생활에 적합한 유선형의 몸매와 
             <span id="flipper">
               플리퍼(flipper)
