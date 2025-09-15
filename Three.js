@@ -13,3 +13,62 @@ setInterval(() => {
   imagesIndex = (imagesIndex + 1) % images.length;
   showImage(imagesIndex);
 }, 5000);
+
+// ----------------------------------------------------
+const images2 = ["penguin-fur1.png", "penguin-fur2.png"];
+let imagesIndex2 = 0;
+const sampleImgs2 = document.getElementsByClassName("sample-imgs2");
+
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+function showImage2(index) {
+  for(let i = 0; i < sampleImgs.length; i++) {
+    sampleImgs2[i].style.visibility = "hidden";
+  }
+  sampleImgs2[index].style.visibility = "visible";
+}
+
+prevBtn.addEventListener("click", () => {
+  imagesIndex2 = (imagesIndex2 + images2.length - 1) % images2.length;
+  showImage2(imagesIndex2)
+})
+
+nextBtn.addEventListener("click", () => {
+  imagesIndex2 = (imagesIndex2 + 1) % images2.length;
+  showImage2(imagesIndex2)
+})
+
+// -------------------------------------------------------
+const sections = [
+  document.getElementById("section-introduce"), 
+  document.getElementById("section-features"),
+  document.getElementById("section-faf"),
+  document.getElementById("section-classification")
+]
+
+function hideSection() {
+  for(let i = 0; i < sections.length; i++) {
+    sections[i].style.display = "none";
+  }
+}
+
+function showSection(id) {
+  hideSection();
+
+  let startSection = -1;
+
+  for(let i = 0; i < sections.length; i++) {
+    if (sections[i].id === id) {
+      startSection = i;
+      break;
+    }
+  }
+
+  if (startSection !== -1) {
+    for (let i = startSection; i < sections.length; i++) {
+      sections[i].style.display = "block";
+    }
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+  }
+}

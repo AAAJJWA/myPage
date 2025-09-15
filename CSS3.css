@@ -227,7 +227,7 @@ main{
 }
 
 #section-faf, #section-classification{
-    visibility: hidden;
+    display: none;
 }
 
 .footer{
