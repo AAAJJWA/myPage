@@ -96,23 +96,29 @@ body{
 }
 
 .header{
-    width: 100vw;
+    width: 100%;
     height: 100px;
     display: flex;
     background: red;
     padding-top: 30px;
     padding-left: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
 }
 
 .main{
     display: flex;
+    margin-top: 100px;
+    margin-left: 200px;
 }
 
 main{
-    width: 100vw;
+    width: 100%;
     height: auto;
-    padding: 20px 30px;
-    background: lightblue;
+    padding: 20px 100px;
+    background: white;
 }
 
 #introduce, #features, #form_and_function{
@@ -121,7 +127,14 @@ main{
 
 .col-nav{
     width: 200px;
-    height: 100vh;
+    height: calc(100vh - 200px);
+    position: fixed;
+    top: 100px;
+    left: 0;
+    background: white;
+    border-right: 1px solid #4c4c4c;
+    border-bottom: 1px solid #4c4c4c;
+    z-index: 999;
 }
 
 #penguin-box{
@@ -253,9 +266,10 @@ main{
 }
 
 .footer{
-    width: 100vw;
+    width: 100%;
     height: 100px;
     background: green;
+    z-index: 998;
 }
 
 
